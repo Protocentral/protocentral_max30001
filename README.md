@@ -11,6 +11,15 @@ Several new features on this chip make it ideal for wearable applications. First
 
 The best feature of this chip though is the built-in R-R detection algorithm which can measure the time between successive peaks of the QRS complex of the ECG. This means that heart-computation comes right out of the box without any microcontroller-side code requirement. Heart-rate computation just got a lot easier !!
 
+# Hardware revisions
+
+| Revision | How to identify | Design files |
+|---|---|---|
+| v2.1 (current) | Silkscreen `v2`, `03/24`; regulator U4 marked `1N8` | [Schematic (PDF)](hardware/v2.1/pc_max30001_brk_v2.1_schematic.pdf), [BOM](hardware/v2.1/pc_max30001_brk_v2.1_bom.csv), [KiCad schematic](hardware/v2.1) |
+| v1.0 | Silkscreen `03/22` | [Eagle files and PDF schematic](hardware) |
+
+v2.1 uses the v2 PCB, with a 1.8 V regulator (U4, TCR2EF18) supplying the MAX30001.
+
 # Features
 
 * MAX30001 single channel integrated front-end (AFE) chip
@@ -21,7 +30,7 @@ The best feature of this chip though is the built-in R-R detection algorithm whi
 * Flexibility for 2 or 3 electrode measurements
 * ADC Resolution is 18 bits 
 * High DC Offset range of ±650mV(excellent tolerance to motion artifacts)
-* Onboard 3.3V voltage regulator for low noise.
+* Onboard low-noise voltage regulator (1.8 V on v2.1).
 * Onboard logic level translators for Arduino interface.
 
 
@@ -35,7 +44,7 @@ The best feature of this chip though is the built-in R-R detection algorithm whi
 # Repository Contents
 
 * **/software** - Arduino library and example sketches.
-* **/hardware** - All Eagle hardware design files
+* **/hardware** - v1.0 Eagle design files; v2.1 KiCad schematic, PDF and BOM in [hardware/v2.1](hardware/v2.1)
 
 # Wiring the board to your Arduino
 
@@ -47,7 +56,7 @@ If you have bought the breakout the connection with the Arduino board is as foll
 | MOSI             | D11                  |  Slave in           |
 | SCK              | D13                  |  Serial clock     |
 | CS0              | D7                   |  Slave select|
-| FCLK             | NC                   |  External clock(32KHz)     |
+| FCLK             | NC                   |  Pace output (AOUT), not a clock input. Leave unconnected |
 | INT1             | D2                   |  Interrupt        |
 | INT2             | NC                   |  Interrupt       |
 | 3V3              | Supply               |  Board which supports 3.3V and 1.8V    |

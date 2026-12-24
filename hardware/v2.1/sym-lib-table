@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 0)
+  (lib (name "pc_max30001_brk_v2.1-eagle-import")(type "KiCad")(uri "${KIPRJMOD}/pc_max30001_brk_v2.1-eagle-import.kicad_sym")(options "")(descr ""))
+)
